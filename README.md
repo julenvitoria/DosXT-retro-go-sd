@@ -54,6 +54,10 @@ files to an image…): [**docs/discos.en.md**](docs/discos.en.md).
 
 ## Configuring a game (`.cfg`)
 
+> **The `.cfg` made by DOS G&W Imager is a starting point.** Every game is
+> different: try it on the console and make the final adjustments yourself
+> (above all `cpu` and the buttons) by editing the `.cfg` with any text editor.
+
 The `.cfg` tells the core which DOS to boot and what to type at the prompt. A
 complete example:
 
