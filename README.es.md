@@ -39,7 +39,7 @@ necesita Python 3 (Windows, Linux o macOS).
 
 **1. El disquete de arranque**, una sola vez. Lo más fácil es el de **FreeDOS**,
 que viene en cada versión: descomprime `dosxt-freedos.zip` en la raíz de la SD
-y queda en `/bios/dosxt/!BOOT.img`. Con él, el juego queda en B: (disquete) o
+y quedan el core en `/cores/dosxt.bin` y el disco en `/bios/dosxt/!BOOT.img`. Con él, el juego queda en B: (disquete) o
 C: (disco duro). FreeDOS deja 477 KB libres (509 KB con `video = cga`); si un
 juego dice que le falta memoria, usa tu MS-DOS, que ocupa menos.
 

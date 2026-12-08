@@ -17,8 +17,8 @@ sus órdenes: `python3 tools/fat12.py`; para la ayuda de una:
 
 Va en `/bios/dosxt/`. Hay dos opciones:
 
-**FreeDOS (incluido).** Cada versión de DosXT trae `dosxt-freedos.zip`:
-descomprímelo en la raíz de la SD. Es FreeDOS 1.3 (núcleo para 8086 y
+**FreeDOS (incluido).** Cada versión de DosXT trae `dosxt-freedos.zip`, con el
+core y el disco: descomprímelo en la raíz de la SD. Es FreeDOS 1.3 (núcleo para 8086 y
 FreeCOM), libre (GPL), y arranca directo en `A:\>` con el teclado de EE. UU.,
 como el teclado en pantalla. Con él, el juego queda en B: (disquete) o C:
 (disco duro): `run = b:;juego`. Deja 477 KB libres, 509 KB con `video = cga`.

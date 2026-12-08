@@ -17,8 +17,8 @@ all its commands: `python3 tools/fat12.py`; for one command's help:
 
 It goes in `/bios/dosxt/`. There are two options:
 
-**FreeDOS (included).** Every DosXT release carries `dosxt-freedos.zip`: unzip
-it at the root of the SD card. It is FreeDOS 1.3 (8086 kernel and FreeCOM),
+**FreeDOS (included).** Every DosXT release carries `dosxt-freedos.zip`, with the
+core and the disk: unzip it at the root of the SD card. It is FreeDOS 1.3 (8086 kernel and FreeCOM),
 free software (GPL), and it boots straight to `A:\>` with the US keyboard, like
 the on-screen keyboard. With it, the game is B: (floppy) or C: (hard disk):
 `run = b:;game`. It leaves 477 KB free, 509 KB with `video = cga`. This command

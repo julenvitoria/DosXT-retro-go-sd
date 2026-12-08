@@ -42,7 +42,7 @@ jobs:
             work/arm/dos_core.map
           if-no-files-found: error
 
-      # dosxt-freedos.zip: a FreeDOS boot disk (bios/dosxt/!BOOT.img), made from the official
+      # dosxt-freedos.zip: the core (cores/dosxt.bin) and a FreeDOS boot disk (bios/dosxt/!BOOT.img), made from the official
       # FreeDOS 1.3 Floppy Edition (checked against its published SHA-256), with its licence
       - name: FreeDOS boot disk
         run: |
@@ -53,7 +53,8 @@ jobs:
           unzip -q -o fd.zip 144m/x86BOOT.img
           python3 ../../tools/fat12.py freedosdisk 144m/x86BOOT.img 'bios/dosxt/!BOOT.img'
           cp ../../tools/freedos/FREEDOS.TXT ../../tools/freedos/COPYING.txt bios/dosxt/
-          zip -q -r ../../out/dosxt-freedos.zip bios
+          mkdir -p cores && cp ../../out/dosxt.bin cores/dosxt.bin   # the core too: unzip at the SD root
+          zip -q -r ../../out/dosxt-freedos.zip bios cores
           unzip -l ../../out/dosxt-freedos.zip
 
       - name: Upload FreeDOS disk
