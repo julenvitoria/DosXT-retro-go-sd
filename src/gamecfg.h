@@ -1,5 +1,5 @@
 /*
-  gw-dos per-game configuration (/cores/dosxt/<image name>.cfg; also /roms/dos/cfg/ or next to the image).
+  gw-dos per-game configuration (/data/dos/dosxt/<image name>.cfg; the old /cores/dosxt/ is read too).
 
     ; comment                      (also #)
     boot   = MS-DOS 6.22.img       ; boot DOS from this image (A:); the game image becomes

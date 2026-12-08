@@ -18,8 +18,8 @@ disk image is picked like a ROM.
 
 ```
 /cores/dosxt.bin           <- the core (out/dosxt.bin)
-/cores/dosxt/!BOOT.img     <- boot floppy with your MS-DOS
-/cores/dosxt/MONKEY.cfg    <- each game's configuration (optional), same name
+/data/dos/dosxt/!BOOT.img  <- boot floppy with your MS-DOS
+/data/dos/dosxt/MONKEY.cfg <- each game's configuration (optional), same name
 /roms/dos/MONKEY.img       <- each game, as a disk image
 ```
 
@@ -62,7 +62,7 @@ The `.cfg` tells the core which DOS to boot and what to type at the prompt. A
 complete example:
 
 ```ini
-; /cores/dosxt/MONKEY.cfg  -- the game is the hard disk /roms/dos/MONKEY.img
+; /data/dos/dosxt/MONKEY.cfg  -- the game is the hard disk /roms/dos/MONKEY.img
 boot   = !BOOT.img      ; boot DOS from this floppy (A:); the game is on C:
 run    = c:;cd \monkey;monkey a   ; typed at the prompt (";" = Enter)
 cpu    = 16             ; MHz: 4.77, 8, 10, 12, 16 or 20

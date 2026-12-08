@@ -27,7 +27,10 @@
 #endif
 #include "platform.h"
 #ifndef GWDOS_CFG_DIR
-#define GWDOS_CFG_DIR "/cores/dosxt"   /* per-game .cfg files, and boot images named by boot = */
+#define GWDOS_CFG_DIR "/data/dos/dosxt"   /* per-game .cfg files, and boot images named by boot = */
+#endif
+#ifndef GWDOS_OLD_CFG_DIR
+#define GWDOS_OLD_CFG_DIR "/cores/dosxt"  /* where they went before: still read, after the above */
 #endif
 #include "cga_render.h"
 #include "gamecfg.h"
@@ -558,7 +561,7 @@ static void draw_bands(uint8_t* fb) {
             snprintf(line, sizeof(line), "No encuentro %.26s", boot_missing);
             ui_fill(fb, 0, 0, 320, PIC_Y, 0);
             ui_text(fb, 0, 2, line, 12, 0);
-            ui_text(fb, 0, 11, "Ponlo en /cores/dosxt o junto al juego", 12, 0);
+            ui_text(fb, 0, 11, "Ponlo en /data/dos/dosxt o con el juego", 12, 0);   /* (40 columns) */
         }
     }
 }
@@ -939,15 +942,19 @@ static void load_config(void) {
     if (slash) *slash = 0; else strcpy(dos_dir, ".");
     if (!dos_dir[0]) strcpy(dos_dir, "/");
 
-    /* per-game configuration: /cores/dosxt/<stem>.cfg -- beside the core, so the game menu does not
-       list it, and apart from the TinyEMU core's /cores/dos386/ so each core keeps its own .cfg
-       for the same image. */
+    /* per-game configuration: /data/dos/dosxt/<stem>.cfg -- out of /roms, so the game menu does
+       not list it, and apart from DosAT's folder so each core keeps its own .cfg for the same
+       image. One in the old place, /cores/dosxt/, is still read. */
     {
         char stem[64], cpath[320];
         snprintf(stem, sizeof(stem), "%s", base_name(boot));
         char* dot = strrchr(stem, '.'); if (dot) *dot = 0;
         snprintf(cpath, sizeof(cpath), "%s/%s.cfg", GWDOS_CFG_DIR, stem);
         gamecfg_load(cpath, &gcfg);
+        if (!gcfg.loaded) {
+            snprintf(cpath, sizeof(cpath), "%s/%s.cfg", GWDOS_OLD_CFG_DIR, stem);
+            gamecfg_load(cpath, &gcfg);
+        }
         if (gcfg.loaded) { snprintf(cfg_name, sizeof(cfg_name), "%s.cfg", stem); apply_config(); }
     }
 }
@@ -961,8 +968,9 @@ static void insert_boot_disks(void) {
     if (gcfg.loaded && gcfg.boot[0]) {               /* boot DOS from another image, game as B:/C: */
         char bpath[320];
         if (gcfg.boot[0] == '/') snprintf(bpath, sizeof(bpath), "%s", gcfg.boot);
-        else {                                       /* /cores/dosxt/<boot>, else next to the game */
+        else {                       /* /data/dos/dosxt/<boot>, the old /cores/dosxt/, else next to the game */
             snprintf(bpath, sizeof(bpath), "%s/%s", GWDOS_CFG_DIR, gcfg.boot);
+            if (file_size(bpath) <= 0) snprintf(bpath, sizeof(bpath), "%s/%s", GWDOS_OLD_CFG_DIR, gcfg.boot);
             if (file_size(bpath) <= 0) snprintf(bpath, sizeof(bpath), "%s/%s", dos_dir, gcfg.boot);
         }
         if (file_size(bpath) > (long)FLOPPY_MAX_BYTES) {

@@ -22,7 +22,7 @@ Esto hace una copia que se queda en `A:\>` con el teclado español:
 python3 tools/fat12.py bootdisk Disk01.img !BOOT.img
 ```
 
-Ponlo en `/cores/dosxt/` (o en `/roms/dos/` si quieres elegirlo en el menú). Trae
+Ponlo en `/data/dos/dosxt/` (o en `/roms/dos/` si quieres elegirlo en el menú). Trae
 `FORMAT`, `FDISK`, `SYS`, `EDIT`, `QBASIC`, `MEM`… El original no se modifica.
 
 ## Un juego en disquete

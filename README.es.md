@@ -18,8 +18,8 @@ elige como una ROM.
 
 ```
 /cores/dosxt.bin           <- el núcleo (out/dosxt.bin)
-/cores/dosxt/!BOOT.img     <- disquete de arranque con tu MS-DOS
-/cores/dosxt/MONKEY.cfg    <- configuración de cada juego (opcional), mismo nombre
+/data/dos/dosxt/!BOOT.img  <- disquete de arranque con tu MS-DOS
+/data/dos/dosxt/MONKEY.cfg <- configuración de cada juego (opcional), mismo nombre
 /roms/dos/MONKEY.img       <- cada juego, como imagen de disco
 ```
 
@@ -62,7 +62,7 @@ El `.cfg` le dice al núcleo con qué DOS arrancar y qué escribir en el prompt.
 Un ejemplo completo:
 
 ```ini
-; /cores/dosxt/MONKEY.cfg  -- el juego es el disco duro /roms/dos/MONKEY.img
+; /data/dos/dosxt/MONKEY.cfg  -- el juego es el disco duro /roms/dos/MONKEY.img
 boot   = !BOOT.img      ; arranca el DOS desde este disquete (A:); el juego queda en C:
 run    = c:;cd \monkey;monkey a   ; lo que se escribe en el prompt (";" = Intro)
 cpu    = 16             ; MHz: 4.77, 8, 10, 12, 16 o 20
