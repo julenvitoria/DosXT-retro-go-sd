@@ -561,7 +561,7 @@ static void draw_bands(uint8_t* fb) {
             snprintf(line, sizeof(line), "No encuentro %.26s", boot_missing);
             ui_fill(fb, 0, 0, 320, PIC_Y, 0);
             ui_text(fb, 0, 2, line, 12, 0);
-            ui_text(fb, 0, 11, "Ponlo en /bios/dosxt o junto al juego", 12, 0);   /* (40 columns) */
+            ui_text(fb, 0, 11, "Ponlo en /bios/dosxt", 12, 0);
         }
     }
 }
@@ -964,9 +964,8 @@ static void insert_boot_disks(void) {
     if (gcfg.loaded && gcfg.boot[0]) {               /* boot DOS from another image, game as B:/C: */
         char bpath[320];
         if (gcfg.boot[0] == '/') snprintf(bpath, sizeof(bpath), "%s", gcfg.boot);
-        else {                       /* /bios/dosxt/<boot>, else next to the game */
+        else {                                       /* a name: /bios/dosxt/<boot> */
             snprintf(bpath, sizeof(bpath), "%s/%s", GWDOS_BOOT_DIR, gcfg.boot);
-            if (file_size(bpath) <= 0) snprintf(bpath, sizeof(bpath), "%s/%s", dos_dir, gcfg.boot);
         }
         if (file_size(bpath) > (long)FLOPPY_MAX_BYTES) {
             /* "boot =" a hard disk (DOS installed on c.img): it is C: and boots; the game goes

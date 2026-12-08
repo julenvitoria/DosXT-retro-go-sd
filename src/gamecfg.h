@@ -3,7 +3,7 @@
 
     ; comment                      (also #)
     boot   = MS-DOS 6.22.img       ; boot DOS from this image (A:); the game image becomes
-                                   ; B: (floppy) or C: (hard disk). In /bios/dosxt (or next to the game).
+                                   ; B: (floppy) or C: (hard disk). In /bios/dosxt.
     run    = b:;prince             ; typed at the DOS prompt, ';' = Enter between commands
     cpu    = 10                    ; MHz: 4.77, 8, 10, 12, 16, 20 (nearest preset)
     zoom80 = 0                     ; 80-column text: 1 = 40-column window, 0 = whole line

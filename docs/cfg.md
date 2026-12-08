@@ -30,7 +30,7 @@ arranque, con los botones por defecto.
 
 | Clave | Valores | Qué hace |
 |---|---|---|
-| `boot` | nombre de imagen (`!BOOT.img`, `c.img`…) | El DOS arranca desde esa imagen. Se busca en `/bios/dosxt` y luego junto al juego, en `/roms/dos`. Si es un disquete, arranca en A: y el juego queda en B: (disquete) o C: (disco duro). Si es un disco duro con DOS instalado, arranca en C: y el juego queda en A: (disquete) o D: (disco duro). |
+| `boot` | nombre de imagen (`!BOOT.img`, `c.img`…) | El DOS arranca desde esa imagen. Va en `/bios/dosxt`. Si es un disquete, arranca en A: y el juego queda en B: (disquete) o C: (disco duro). Si es un disco duro con DOS instalado, arranca en C: y el juego queda en A: (disquete) o D: (disco duro). |
 | `run` | órdenes separadas por `;` | Se escriben en el prompt del DOS, cada una cuando aparece el prompt (`A:\>`), con Intro detrás. Ej.: `b:;cd \juego;juego`. |
 | `cpu` | `4.77`, `8`, `10`, `12`, `16`, `20` | Velocidad de la CPU en MHz al arrancar; sin `cpu`, 8 MHz (también se cambia con la tecla `CPU` del teclado en pantalla, solo para esa partida). |
 | `video` | `vga` (por defecto) o `cga` | `cga` quita los gráficos EGA/VGA y deja 640 KB enteros para el DOS. |
