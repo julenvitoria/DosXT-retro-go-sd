@@ -22,8 +22,7 @@ copy that stops at `A:\>` with the Spanish keyboard:
 python3 tools/fat12.py bootdisk Disk01.img !BOOT.img
 ```
 
-Put it in `/bios/dosxt/` (or in `/roms/dos/` if you want to pick it from the
-menu). It carries `FORMAT`, `FDISK`, `SYS`, `EDIT`, `QBASIC`, `MEM`… The
+Put it in `/bios/dosxt/`. It carries `FORMAT`, `FDISK`, `SYS`, `EDIT`, `QBASIC`, `MEM`… The
 original is not modified.
 
 ## A game on a floppy
@@ -76,8 +75,8 @@ To boot an installed DOS instead of a floppy:
 5. When it is done, pick **(sacar el disco de A:)** (eject) in the disk list and
    press Enter: the PC boots from C:.
 
-From then on, `boot = c.img` in a game's `.cfg` boots that DOS, and the game is
-on A: (`run = a:;game`). Tested with Spanish MS-DOS 5.0. Tip: answer NO to
+Then move `c.img` to `/bios/dosxt/`. From then on, `boot = c.img` in a game's
+`.cfg` boots that DOS, and the game is on A: (`run = a:;game`). Tested with Spanish MS-DOS 5.0. Tip: answer NO to
 "Run Shell at startup"; on an 8088 it is slow.
 
 ## For the other core (`dosat.bin`)

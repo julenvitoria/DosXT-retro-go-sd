@@ -22,7 +22,7 @@ Esto hace una copia que se queda en `A:\>` con el teclado español:
 python3 tools/fat12.py bootdisk Disk01.img !BOOT.img
 ```
 
-Ponlo en `/bios/dosxt/` (o en `/roms/dos/` si quieres elegirlo en el menú). Trae
+Ponlo en `/bios/dosxt/`. Trae
 `FORMAT`, `FDISK`, `SYS`, `EDIT`, `QBASIC`, `MEM`… El original no se modifica.
 
 ## Un juego en disquete
@@ -75,8 +75,8 @@ Para arrancar con un DOS instalado en lugar de un disquete:
 5. Al terminar, en la lista de discos elige **(sacar el disco de A:)** y pulsa
    Intro: el PC arranca desde C:.
 
-Desde entonces, `boot = c.img` en el `.cfg` de un juego arranca ese DOS, y el
-juego queda en A: (`run = a:;juego`). Probado con MS-DOS 5.0 en español.
+Después mueve `c.img` a `/bios/dosxt/`. Desde entonces, `boot = c.img` en el
+`.cfg` de un juego arranca ese DOS, y el juego queda en A: (`run = a:;juego`). Probado con MS-DOS 5.0 en español.
 Consejo: a "Ejecutar Shell al inicio" contesta NO; en un 8088 es lento.
 
 ## Para el otro núcleo (`dosat.bin`)
