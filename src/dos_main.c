@@ -32,9 +32,6 @@
 #ifndef GWDOS_BOOT_DIR
 #define GWDOS_BOOT_DIR "/bios/dosxt"      /* boot images named by boot = (the DOS: like a BIOS) */
 #endif
-#ifndef GWDOS_OLD_CFG_DIR
-#define GWDOS_OLD_CFG_DIR "/cores/dosxt"  /* where both went before: still read, after the above */
-#endif
 #include "cga_render.h"
 #include "gamecfg.h"
 #include "config.h"
@@ -947,17 +944,13 @@ static void load_config(void) {
 
     /* per-game configuration: /data/dos/dosxt/<stem>.cfg -- out of /roms, so the game menu does
        not list it, and apart from DosAT's folder so each core keeps its own .cfg for the same
-       image. One in the old place, /cores/dosxt/, is still read. */
+       image. */
     {
         char stem[64], cpath[320];
         snprintf(stem, sizeof(stem), "%s", base_name(boot));
         char* dot = strrchr(stem, '.'); if (dot) *dot = 0;
         snprintf(cpath, sizeof(cpath), "%s/%s.cfg", GWDOS_CFG_DIR, stem);
         gamecfg_load(cpath, &gcfg);
-        if (!gcfg.loaded) {
-            snprintf(cpath, sizeof(cpath), "%s/%s.cfg", GWDOS_OLD_CFG_DIR, stem);
-            gamecfg_load(cpath, &gcfg);
-        }
         if (gcfg.loaded) { snprintf(cfg_name, sizeof(cfg_name), "%s.cfg", stem); apply_config(); }
     }
 }
@@ -971,9 +964,8 @@ static void insert_boot_disks(void) {
     if (gcfg.loaded && gcfg.boot[0]) {               /* boot DOS from another image, game as B:/C: */
         char bpath[320];
         if (gcfg.boot[0] == '/') snprintf(bpath, sizeof(bpath), "%s", gcfg.boot);
-        else {                       /* /bios/dosxt/<boot>, the old /cores/dosxt/, else next to the game */
+        else {                       /* /bios/dosxt/<boot>, else next to the game */
             snprintf(bpath, sizeof(bpath), "%s/%s", GWDOS_BOOT_DIR, gcfg.boot);
-            if (file_size(bpath) <= 0) snprintf(bpath, sizeof(bpath), "%s/%s", GWDOS_OLD_CFG_DIR, gcfg.boot);
             if (file_size(bpath) <= 0) snprintf(bpath, sizeof(bpath), "%s/%s", dos_dir, gcfg.boot);
         }
         if (file_size(bpath) > (long)FLOPPY_MAX_BYTES) {

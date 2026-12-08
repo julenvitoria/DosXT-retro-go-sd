@@ -11,8 +11,7 @@ Para la imagen `/roms/dos/JUEGO.img`: `/data/dos/dosxt/JUEGO.cfg`.
 
 Fuera de `/roms`, así no sale en el menú de juegos, y aparte del otro núcleo
 (`dosat.bin`, que lee `/cores/dosat/`), para que cada uno tenga su `.cfg`
-para el mismo juego. Un `.cfg` en la carpeta de antes, `/cores/dosxt/`, se
-sigue leyendo. La imagen de arranque va en `/bios/dosxt/` (ver `boot`).
+para el mismo juego. La imagen de arranque va en `/bios/dosxt/` (ver `boot`).
 
 Todo es opcional: sin `.cfg`, la imagen arranca sola si es un disquete de
 arranque, con los botones por defecto.
@@ -31,7 +30,7 @@ arranque, con los botones por defecto.
 
 | Clave | Valores | Qué hace |
 |---|---|---|
-| `boot` | nombre de imagen (`!BOOT.img`, `c.img`…) | El DOS arranca desde esa imagen. Se busca en `/bios/dosxt`, luego en `/cores/dosxt` (la carpeta de antes) y luego en `/roms/dos`. Si es un disquete, arranca en A: y el juego queda en B: (disquete) o C: (disco duro). Si es un disco duro con DOS instalado, arranca en C: y el juego queda en A: (disquete) o D: (disco duro). |
+| `boot` | nombre de imagen (`!BOOT.img`, `c.img`…) | El DOS arranca desde esa imagen. Se busca en `/bios/dosxt` y luego junto al juego, en `/roms/dos`. Si es un disquete, arranca en A: y el juego queda en B: (disquete) o C: (disco duro). Si es un disco duro con DOS instalado, arranca en C: y el juego queda en A: (disquete) o D: (disco duro). |
 | `run` | órdenes separadas por `;` | Se escriben en el prompt del DOS, cada una cuando aparece el prompt (`A:\>`), con Intro detrás. Ej.: `b:;cd \juego;juego`. |
 | `cpu` | `4.77`, `8`, `10`, `12`, `16`, `20` | Velocidad de la CPU en MHz al arrancar; sin `cpu`, 8 MHz (también se cambia con la tecla `CPU` del teclado en pantalla, solo para esa partida). |
 | `video` | `vga` (por defecto) o `cga` | `cga` quita los gráficos EGA/VGA y deja 640 KB enteros para el DOS. |
