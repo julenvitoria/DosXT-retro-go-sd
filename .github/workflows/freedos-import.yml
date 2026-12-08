@@ -1,0 +1,50 @@
+name: FreeDOS import (temporary)
+
+# Fetches the official FreeDOS Floppy Edition, and commits its boot floppies and
+# a listing to this branch, to build DosXT's !BOOT.img from. Temporary branch.
+
+on:
+  push:
+    branches: [freedos-import]
+    paths: [.github/workflows/freedos-import.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          set -x
+          mkdir -p freedos/import && cd freedos/import
+          base=https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/distributions
+          for v in 1.4 1.3; do
+            n=FD${v/./}-FloppyEdition.zip
+            if curl -fsSL -o "$n" "$base/$v/official/$n"; then
+              curl -fsSL "$base/$v/official/verify.txt" -o verify-$v.txt || true
+              curl -fsSL -o "FD${v/./}-FloppyEdition.zip.sha256" "$base/$v/official/$n.sha256" || true
+              sha256sum "$n" > downloaded.sha256
+              echo "$v" > version.txt
+              break
+            fi
+          done
+          ls -la
+          unzip -l FD*-FloppyEdition.zip > listing.txt
+          unzip -o -q FD*-FloppyEdition.zip -d fe
+          find fe -type f | sort > files.txt
+          # keep only the 1.44 MB boot floppy (and its readme/licence files)
+          mkdir -p keep
+          for f in $(grep -i '144m/.*boot\.img$' files.txt); do cp "$f" keep/; done
+          for f in $(grep -iE '(readme|license|licence|copying)[^/]*$' files.txt | head -20); do cp "$f" keep/ 2>/dev/null || true; done
+          rm -rf fe FD*-FloppyEdition.zip
+          ls -la keep
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add freedos/import
+          git commit -m "FreeDOS Floppy Edition: boot floppy and listing (import)"
+          git push
