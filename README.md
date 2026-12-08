@@ -39,8 +39,9 @@ needs Python 3 (Windows, Linux or macOS).
 
 **1. The boot floppy**, once. The easiest is the **FreeDOS** one that comes
 with every release: unzip `dosxt-freedos.zip` at the root of the SD card and
-the core lands in `/cores/dosxt.bin` and the disk in `/bios/dosxt/!BOOT.img`. With it, the game is B: (floppy) or C:
-(hard disk). FreeDOS leaves 477 KB free (509 KB with `video = cga`); if a game
+the core lands in `/cores/dosxt.bin` and the disk in `/bios/dosxt/!BOOT.img`.
+It is a hard disk with FreeDOS installed, like an MS-DOS `c.img`: the game is
+A: (floppy) or D: (hard disk). FreeDOS leaves 477 KB free (509 KB with `video = cga`); if a game
 says it is short of memory, use your MS-DOS, which takes less.
 
 If you have MS-DOS, **5.0** is the better one: it takes less memory than 6.22,

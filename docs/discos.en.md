@@ -18,12 +18,14 @@ all its commands: `python3 tools/fat12.py`; for one command's help:
 It goes in `/bios/dosxt/`. There are two options:
 
 **FreeDOS (included).** Every DosXT release carries `dosxt-freedos.zip`, with the
-core and the disk: unzip it at the root of the SD card. It is FreeDOS 1.3 (8086 kernel and FreeCOM),
-free software (GPL), and it boots straight to `A:\>` with the US keyboard, like
-the on-screen keyboard. With it, the game is B: (floppy) or C: (hard disk):
-`run = b:;game`. It leaves 477 KB free, 509 KB with `video = cga`. This command
-makes it, from the boot disk of the FreeDOS 1.3 Floppy Edition
-(`144m/x86BOOT.img` in `FD13-FloppyEdition.zip`):
+core and the disk: unzip it at the root of the SD card. It is a small hard disk
+(3 MB) with FreeDOS 1.3 installed (8086 kernel and FreeCOM), free software
+(GPL), like an MS-DOS `c.img`: it boots straight to `C:\>` with the US
+keyboard, like the on-screen keyboard, and the game is A: (floppy) or D: (hard
+disk): `run = a:;game`. It leaves 477 KB free, 509 KB with `video = cga`. This
+command makes it, from the boot disk of the FreeDOS 1.3 Floppy Edition
+(`144m/x86BOOT.img` in `FD13-FloppyEdition.zip`); with `--floppy` it makes a
+floppy instead (the game is then B: or C:):
 
 ```
 python3 tools/fat12.py freedosdisk x86BOOT.img !BOOT.img
