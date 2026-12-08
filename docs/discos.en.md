@@ -38,7 +38,8 @@ python3 tools/fat12.py bootdisk Disk01.img !BOOT.img
 
 It carries `FORMAT`, `FDISK`, `SYS`, `EDIT`, `QBASIC`, `MEM`… The original is
 not modified. MS-DOS takes less memory than FreeDOS: use it if a game says it
-is short of memory.
+is short of memory. **5.0** is the better one: it takes less than 6.22, and it
+is the one DosXT has been tested with (installed on a hard disk, below).
 
 ## A game on a floppy
 

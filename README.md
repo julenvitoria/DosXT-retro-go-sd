@@ -41,8 +41,12 @@ needs Python 3 (Windows, Linux or macOS).
 with every release: unzip `dosxt-freedos.zip` at the root of the SD card and
 it lands in `/bios/dosxt/!BOOT.img`. With it, the game is B: (floppy) or C:
 (hard disk). FreeDOS leaves 477 KB free (509 KB with `video = cga`); if a game
-says it is short of memory, use your MS-DOS, which takes less. To make it
-from MS-DOS 6.22 disk 1:
+says it is short of memory, use your MS-DOS, which takes less.
+
+If you have MS-DOS, **5.0** is the better one: it takes less memory than 6.22,
+and it is the one DosXT has been tested with. It is installed on a hard disk
+(`c.img`) as [docs/discos.en.md](docs/discos.en.md#installing-ms-dos-on-a-hard-disk)
+explains. To make the floppy from MS-DOS 6.22 disk 1:
 
 ```
 python3 tools/fat12.py bootdisk Disk01.img !BOOT.img

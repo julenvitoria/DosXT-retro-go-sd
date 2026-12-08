@@ -41,8 +41,12 @@ necesita Python 3 (Windows, Linux o macOS).
 que viene en cada versión: descomprime `dosxt-freedos.zip` en la raíz de la SD
 y queda en `/bios/dosxt/!BOOT.img`. Con él, el juego queda en B: (disquete) o
 C: (disco duro). FreeDOS deja 477 KB libres (509 KB con `video = cga`); si un
-juego dice que le falta memoria, usa tu MS-DOS, que ocupa menos. Para hacerlo
-desde el disco 1 de MS-DOS 6.22:
+juego dice que le falta memoria, usa tu MS-DOS, que ocupa menos.
+
+Si tienes MS-DOS, mejor el **5.0**: ocupa menos memoria que el 6.22 y es con el
+que se ha probado DosXT. Se instala en un disco duro (`c.img`) como explica
+[docs/discos.md](docs/discos.md#instalar-ms-dos-en-un-disco-duro). Para hacer
+el disquete desde el disco 1 de MS-DOS 6.22:
 
 ```
 python3 tools/fat12.py bootdisk Disk01.img !BOOT.img
