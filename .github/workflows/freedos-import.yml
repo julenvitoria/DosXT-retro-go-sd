@@ -38,9 +38,13 @@ jobs:
           # keep only the 1.44 MB boot floppy (and its readme/licence files)
           mkdir -p keep
           cp -v fe/144m/x86BOOT.img keep/
+          cp -v fe/144m/x86DSK0*.img keep/
           sha256sum keep/x86BOOT.img
           for f in $(grep -iE '(readme|license|licence|copying)[^/]*$' files.txt | head -20); do cp "$f" keep/ 2>/dev/null || true; done
           rm -rf fe FD*-FloppyEdition.zip
+          # FreeCOM's own package (its builds and docs), from the FreeDOS 1.3 repository
+          curl -fsSL -o keep/freecom.zip $base/../repositories/1.3/base/freecom.zip || curl -fsSL -o keep/freecom.zip https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/repositories/1.3/base/freecom.zip || true
+          ls -la keep; unzip -l keep/freecom.zip || true
           ls -la keep
       - name: Commit
         run: |
