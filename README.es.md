@@ -18,7 +18,7 @@ elige como una ROM.
 
 ```
 /cores/dosxt.bin           <- el núcleo (out/dosxt.bin)
-/data/dos/dosxt/!BOOT.img  <- disquete de arranque con tu MS-DOS
+/bios/dosxt/!BOOT.img      <- disquete de arranque con tu MS-DOS
 /data/dos/dosxt/MONKEY.cfg <- configuración de cada juego (opcional), mismo nombre
 /roms/dos/MONKEY.img       <- cada juego, como imagen de disco
 ```

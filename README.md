@@ -18,7 +18,7 @@ disk image is picked like a ROM.
 
 ```
 /cores/dosxt.bin           <- the core (out/dosxt.bin)
-/data/dos/dosxt/!BOOT.img  <- boot floppy with your MS-DOS
+/bios/dosxt/!BOOT.img      <- boot floppy with your MS-DOS
 /data/dos/dosxt/MONKEY.cfg <- each game's configuration (optional), same name
 /roms/dos/MONKEY.img       <- each game, as a disk image
 ```

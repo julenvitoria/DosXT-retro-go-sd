@@ -12,7 +12,7 @@ For the image `/roms/dos/GAME.img`: `/data/dos/dosxt/GAME.cfg`.
 Outside `/roms`, so it does not show up in the game menu, and apart from the
 other core (`dosat.bin`, which reads `/cores/dosat/`), so each keeps its own
 `.cfg` for the same game. A `.cfg` in the old folder, `/cores/dosxt/`, is still
-read.
+read. The boot image goes in `/bios/dosxt/` (see `boot`).
 
 All of it is optional: with no `.cfg`, the image boots by itself if it is a boot
 floppy, with the default buttons.
@@ -31,7 +31,7 @@ floppy, with the default buttons.
 
 | Key | Values | What it does |
 |---|---|---|
-| `boot` | image name (`!BOOT.img`, `c.img`…) | DOS boots from that image. It is looked for in `/data/dos/dosxt`, then in `/cores/dosxt` (the old folder), then in `/roms/dos`. If it is a floppy, it boots on A: and the game is on B: (floppy) or C: (hard disk). If it is a hard disk with DOS installed, it boots on C: and the game is on A: (floppy) or D: (hard disk). |
+| `boot` | image name (`!BOOT.img`, `c.img`…) | DOS boots from that image. It is looked for in `/bios/dosxt`, then in `/cores/dosxt` (the old folder), then in `/roms/dos`. If it is a floppy, it boots on A: and the game is on B: (floppy) or C: (hard disk). If it is a hard disk with DOS installed, it boots on C: and the game is on A: (floppy) or D: (hard disk). |
 | `run` | commands separated by `;` | Typed at the DOS prompt, each one when the prompt (`A:\>`) appears, followed by Enter. E.g. `b:;cd \game;game`. |
 | `cpu` | `4.77`, `8`, `10`, `12`, `16`, `20` | CPU speed in MHz at boot; without `cpu`, 8 MHz (also changed with the `CPU` key on the on-screen keyboard, for that session only). |
 | `video` | `vga` (default) or `cga` | `cga` removes the EGA/VGA graphics and leaves the full 640 KB to DOS. |

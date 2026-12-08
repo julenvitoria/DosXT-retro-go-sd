@@ -27,10 +27,13 @@
 #endif
 #include "platform.h"
 #ifndef GWDOS_CFG_DIR
-#define GWDOS_CFG_DIR "/data/dos/dosxt"   /* per-game .cfg files, and boot images named by boot = */
+#define GWDOS_CFG_DIR "/data/dos/dosxt"   /* per-game .cfg files */
+#endif
+#ifndef GWDOS_BOOT_DIR
+#define GWDOS_BOOT_DIR "/bios/dosxt"      /* boot images named by boot = (the DOS: like a BIOS) */
 #endif
 #ifndef GWDOS_OLD_CFG_DIR
-#define GWDOS_OLD_CFG_DIR "/cores/dosxt"  /* where they went before: still read, after the above */
+#define GWDOS_OLD_CFG_DIR "/cores/dosxt"  /* where both went before: still read, after the above */
 #endif
 #include "cga_render.h"
 #include "gamecfg.h"
@@ -561,7 +564,7 @@ static void draw_bands(uint8_t* fb) {
             snprintf(line, sizeof(line), "No encuentro %.26s", boot_missing);
             ui_fill(fb, 0, 0, 320, PIC_Y, 0);
             ui_text(fb, 0, 2, line, 12, 0);
-            ui_text(fb, 0, 11, "Ponlo en /data/dos/dosxt o con el juego", 12, 0);   /* (40 columns) */
+            ui_text(fb, 0, 11, "Ponlo en /bios/dosxt o junto al juego", 12, 0);   /* (40 columns) */
         }
     }
 }
@@ -968,8 +971,8 @@ static void insert_boot_disks(void) {
     if (gcfg.loaded && gcfg.boot[0]) {               /* boot DOS from another image, game as B:/C: */
         char bpath[320];
         if (gcfg.boot[0] == '/') snprintf(bpath, sizeof(bpath), "%s", gcfg.boot);
-        else {                       /* /data/dos/dosxt/<boot>, the old /cores/dosxt/, else next to the game */
-            snprintf(bpath, sizeof(bpath), "%s/%s", GWDOS_CFG_DIR, gcfg.boot);
+        else {                       /* /bios/dosxt/<boot>, the old /cores/dosxt/, else next to the game */
+            snprintf(bpath, sizeof(bpath), "%s/%s", GWDOS_BOOT_DIR, gcfg.boot);
             if (file_size(bpath) <= 0) snprintf(bpath, sizeof(bpath), "%s/%s", GWDOS_OLD_CFG_DIR, gcfg.boot);
             if (file_size(bpath) <= 0) snprintf(bpath, sizeof(bpath), "%s/%s", dos_dir, gcfg.boot);
         }

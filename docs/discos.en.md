@@ -22,7 +22,7 @@ copy that stops at `A:\>` with the Spanish keyboard:
 python3 tools/fat12.py bootdisk Disk01.img !BOOT.img
 ```
 
-Put it in `/data/dos/dosxt/` (or in `/roms/dos/` if you want to pick it from the
+Put it in `/bios/dosxt/` (or in `/roms/dos/` if you want to pick it from the
 menu). It carries `FORMAT`, `FDISK`, `SYS`, `EDIT`, `QBASIC`, `MEM`… The
 original is not modified.
 
