@@ -19,7 +19,7 @@ jobs:
       - name: Download
         run: |
           set -x
-          mkdir -p freedos/import && cd freedos/import
+          rm -rf freedos/import && mkdir -p freedos/import && cd freedos/import
           base=https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/distributions
           for v in 1.4 1.3; do
             n=FD${v/./}-FloppyEdition.zip
@@ -37,7 +37,8 @@ jobs:
           find fe -type f | sort > files.txt
           # keep only the 1.44 MB boot floppy (and its readme/licence files)
           mkdir -p keep
-          for f in $(grep -i '144m/.*boot\.img$' files.txt); do cp "$f" keep/; done
+          cp -v fe/144m/x86BOOT.img keep/
+          sha256sum keep/x86BOOT.img
           for f in $(grep -iE '(readme|license|licence|copying)[^/]*$' files.txt | head -20); do cp "$f" keep/ 2>/dev/null || true; done
           rm -rf fe FD*-FloppyEdition.zip
           ls -la keep
