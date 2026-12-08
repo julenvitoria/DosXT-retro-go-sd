@@ -7,7 +7,8 @@ XTulator's 8088 CPU, Sergey Kiselev's free BIOS, CGA, EGA and VGA graphics,
 mouse, AdLib and Sound Blaster. It shows up in the menu as **DosXT** and each
 disk image is picked like a ROM.
 
-- It boots a **real MS-DOS**, which you supply (none is included).
+- It boots **FreeDOS**, which comes with every release (`dosxt-freedos.zip`),
+  or **your own MS-DOS**.
 - For games that want a 286/386 (demanding VGA, extended memory) there is the
   other core, [DosAT-retro-go-sd](https://github.com/julenvitoria/DosAT-retro-go-sd)
   (`dosat.bin`). Both live on the same card.
@@ -18,7 +19,7 @@ disk image is picked like a ROM.
 
 ```
 /cores/dosxt.bin           <- the core (out/dosxt.bin)
-/bios/dosxt/!BOOT.img      <- boot floppy with your MS-DOS
+/bios/dosxt/!BOOT.img      <- boot floppy: FreeDOS (included) or your MS-DOS
 /data/dos/dosxt/MONKEY.cfg <- each game's configuration (optional), same name
 /roms/dos/MONKEY.img       <- each game, as a disk image
 ```
@@ -30,13 +31,18 @@ game's `.img` and its `.cfg` from the game's folder or `.zip`. Nothing to
 install, and the files never leave your browser. You choose what your DosXT
 boots from and it works out the game's drive letter. You get a `.zip` to unzip
 at the root of the SD card, and a separate button downloads the latest
-`dosxt.bin`, which goes in `/cores/` once. The boot floppy (step 1) is still
-made with `fat12.py`.
+`dosxt.bin`, which goes in `/cores/` once. With the FreeDOS option, the
+download brings the boot floppy too.
 
 From the command line, everything is done with `tools/fat12.py`, which only
 needs Python 3 (Windows, Linux or macOS).
 
-**1. The boot floppy**, once, from MS-DOS 6.22 disk 1:
+**1. The boot floppy**, once. The easiest is the **FreeDOS** one that comes
+with every release: unzip `dosxt-freedos.zip` at the root of the SD card and
+it lands in `/bios/dosxt/!BOOT.img`. With it, the game is B: (floppy) or C:
+(hard disk). FreeDOS leaves 477 KB free (509 KB with `video = cga`); if a game
+says it is short of memory, use your MS-DOS, which takes less. To make it
+from MS-DOS 6.22 disk 1:
 
 ```
 python3 tools/fat12.py bootdisk Disk01.img !BOOT.img

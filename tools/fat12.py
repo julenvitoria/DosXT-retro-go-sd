@@ -7,6 +7,9 @@
 #   fat12.py bootdisk <Disk01.img> <a.img>     copy an MS-DOS 6.x setup disk 1 and make its
 #                                              AUTOEXEC.BAT stop at the A:\> prompt (keeps
 #                                              NLSFUNC and KEYB, drops the setup program)
+#   fat12.py freedosdisk <x86BOOT.img> <a.img> a FreeDOS boot floppy for DosXT, from the FreeDOS
+#                                              Floppy Edition's boot disk: its kernel (8086) and
+#                                              COMMAND.COM, straight to the A:\> prompt
 #   fat12.py add <img> <file> [file ...]       copy PC files into the image's root directory
 #   fat12.py new <img> [file ...]              create an empty 1.44 MB DOS floppy (+ files)
 #   fat12.py sysdisk <Disk01.img> <img> [--run "command"] [file ...]
@@ -211,6 +214,51 @@ def sysdisk(src, out, run, files):
     open(out, "wb").write(img)
     print("%s created (bootable), %d bytes free" % (out, free_bytes(img)))
 
+# FreeDOS: no menu, no "press F5/F8" wait, no installer; the game is typed by "run =" in the .cfg
+FREEDOS_CONFIG = (
+    "; FreeDOS for DosXT (fat12.py freedosdisk)\r\n"
+    "SWITCHES=/F /N\r\n"
+    "FILES=20\r\n"
+    "BUFFERS=10\r\n"
+    "LASTDRIVE=Z\r\n"
+    "SHELL=A:\\COMMAND.COM A:\\ /E:1024 /P=A:\\AUTOEXEC.BAT\r\n")
+FREEDOS_AUTOEXEC = "@ECHO OFF\r\nPROMPT $P$G\r\nPATH A:\\\r\n"
+
+def freedosdisk(src_path, out):
+    s = bytearray(open(src_path, "rb").read())
+    std = struct.pack("<HBHBHHBHHH", 512, 1, 1, 2, 224, 2880, 0xF0, 9, 18, 2)
+    if len(s) != 1474560 or bytes(s[11:11 + len(std)]) != std:
+        sys.exit("the source must be FreeDOS's 1.44 MB boot floppy (x86BOOT.img, Floppy Edition)")
+    kernel, _ = read_file(s, "KERNEL.SYS")
+    shell = read_sub(s, "FREEDOS\\BIN\\COMMAND.COM")
+    if b"80386" in kernel:
+        sys.exit("KERNEL.SYS is the 386 kernel: use the x86 (8086) Floppy Edition disk")
+    img = new_floppy(label="FREEDOS")
+    img[0:3] = s[0:3]; img[3:11] = s[3:11]             # FreeDOS boot sector: its code, our BPB
+    img[62:510] = s[62:510]                            # (it finds KERNEL.SYS in the root itself)
+    add_bytes(img, "KERNEL", "SYS", kernel)
+    add_bytes(img, "COMMAND", "COM", shell)
+    add_bytes(img, "FDCONFIG", "SYS", FREEDOS_CONFIG.encode("ascii"))
+    add_bytes(img, "AUTOEXEC", "BAT", FREEDOS_AUTOEXEC.encode("ascii"))
+    open(out, "wb").write(img)
+    print("%s created (FreeDOS, bootable), %d bytes free" % (out, free_bytes(img)))
+
+def read_sub(img, path):
+    """A file in a subdirectory of a floppy image ("DIR\\SUB\\NAME.EXT")."""
+    bps, spc = geom(img)[0:2]
+    data = geom(img)[7]; csize = bps * spc
+    dc = 0
+    parts = path.upper().split("\\")
+    for i, part in enumerate(parts):
+        hit = [e for e in root_names(img, dc) if (e[0] + ("." + e[1] if e[1] else "")).upper() == part]
+        if not hit: sys.exit("not found: " + path)
+        b, x, isdir, clus, off = hit[0]
+        if i < len(parts) - 1:
+            dc = clus
+            continue
+        size = struct.unpack_from("<I", img, off + 28)[0]
+        return b"".join(img[data + (c - 2) * csize: data + (c - 1) * csize] for c in chain(img, clus))[:size]
+
 def new_floppy(label="GWDOS"):
     img = bytearray(1474560)
     # boot sector: BPB of a standard 1.44 MB disk; the code just prints a message and waits
@@ -407,6 +455,11 @@ HELP = [
      "A partir del disco 1 de instalación de MS-DOS 6.x crea un disco de\n"
      "arranque que se queda en A:\\> (sin el programa de instalación).",
      ["python3 fat12.py bootdisk Disk01.img !BOOT.img"]),
+    ("freedosdisk", "freedosdisk <x86BOOT.img> <a.img>",
+     "A partir del disco de arranque de la edición en disquetes de FreeDOS\n"
+     "(x86BOOT.img, el de 8086) crea un disco de arranque para DosXT: solo el\n"
+     "núcleo y COMMAND.COM, sin menús ni instalador, directo a A:\\>.",
+     ["python3 fat12.py freedosdisk x86BOOT.img !BOOT.img"]),
     ("sysdisk", "sysdisk <Disk01.img> <img> [--run \"orden\"] [archivo ...]",
      "Disquete de 1,44 MB arrancable con un DOS mínimo (IO.SYS, MSDOS.SYS,\n"
      "COMMAND.COM sacados de un disco de MS-DOS) más tus archivos. Con --run\n"
@@ -444,6 +497,7 @@ def print_help(cmd=None):
         "new": "crea un disquete vacío de 1,44 MB",
         "newhd": "crea un disco duro (hasta 500 MB) vacío o desde carpetas",
         "bootdisk": "disco de arranque desde el disco 1 de MS-DOS 6.x",
+        "freedosdisk": "disco de arranque con FreeDOS (libre) para DosXT",
         "sysdisk": "disquete arrancable con DOS mínimo + tu juego",
         "todsk": "crea un .dsk para DosAT (dosat.bin)",
     }
@@ -470,7 +524,7 @@ def main():
         print_help(cmd)
         sys.exit(1)
     need_args(cmd, {"ls": 3, "extract": 3, "cat": 4, "add": 4, "put": 5, "new": 3,
-                    "newhd": 3, "bootdisk": 4, "sysdisk": 4, "todsk": 4}[cmd])
+                    "newhd": 3, "bootdisk": 4, "freedosdisk": 4, "sysdisk": 4, "todsk": 4}[cmd])
     try:
         run_cmd()
     except FileNotFoundError as e:
@@ -478,6 +532,10 @@ def main():
 
 def run_cmd():
     cmd, path = sys.argv[1], sys.argv[2]
+    if cmd == "freedosdisk":
+        if os.path.exists(sys.argv[3]): sys.exit(sys.argv[3] + " already exists")
+        freedosdisk(path, sys.argv[3])
+        return
     if cmd == "sysdisk":
         args = sys.argv[3:]
         out = args.pop(0); run = None

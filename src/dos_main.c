@@ -674,6 +674,7 @@ static const char* run_ptr = NULL;
 /* run_state: 0 idle, 1 wait prompt, 2 typing, 3 wait next prompt (declared above) */
 static int prompt_frames = 0;
 static uint16_t run_cursor = 0;
+static uint32_t run_screen = 0;            /* the text screen when Enter was typed (text_sum) */
 static uint16_t run_wait_frames = 0;
 
 static uint8_t bda8(uint32_t o) { return cpu_read(&machine.CPU, 0x400 + o); }
@@ -702,6 +703,18 @@ static int bios_kbd_put(uint16_t key) {
     cpu_write(&machine.CPU, 0x41C, (uint8_t)next);
     cpu_write(&machine.CPU, 0x41D, (uint8_t)(next >> 8));
     return 1;
+}
+
+/* A checksum of the text screen. The next prompt is told from the one Enter was typed at by
+   the cursor having moved -- or, when the screen is full and every prompt comes up on the
+   bottom line, in the same place (FreeDOS's long start-up text does that), by the screen
+   having scrolled. */
+static uint32_t text_sum(void) {
+    if (bda8(0x49) > 3) return 0;
+    int cols = bda16(0x4A); if (cols != 40 && cols != 80) return 0;
+    uint32_t h = 2166136261u;
+    for (int i = 0; i < cols * 25; i++) h = (h ^ cpu_read(&machine.CPU, 0xB8000 + i * 2)) * 16777619u;
+    return h;
 }
 
 /* DOS's answer to Esc at the prompt: "\" at the end of the prompt line and the cursor on
@@ -845,7 +858,7 @@ static void autorun_frame(void) {
     } else run_wait_frames = 0;
     if (run_state == 1 || run_state == 3) {
         uint16_t cur = bda16(0x50);
-        if (prompt && (run_state == 1 || cur != run_cursor)) prompt_frames++;
+        if (prompt && (run_state == 1 || cur != run_cursor || text_sum() != run_screen)) prompt_frames++;
         else prompt_frames = 0;
         if (prompt_frames >= 20) { run_state = 2; prompt_frames = 0; }
         return;
@@ -855,6 +868,7 @@ static void autorun_frame(void) {
         if (ch == 0 || ch == ';') {
             if (!bios_kbd_put(0x1C0D)) return;        /* Enter */
             run_cursor = bda16(0x50);
+            run_screen = text_sum();
             if (ch == 0) { run_state = 0; return; }
             run_ptr++;
             while (*run_ptr == ' ') run_ptr++;

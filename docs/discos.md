@@ -15,15 +15,31 @@ sus órdenes: `python3 tools/fat12.py`; para la ayuda de una:
 
 ## El disquete de arranque (`!BOOT.img`)
 
-El disco 1 de instalación de MS-DOS 6.22 arranca, pero lanza el instalador.
-Esto hace una copia que se queda en `A:\>` con el teclado español:
+Va en `/bios/dosxt/`. Hay dos opciones:
+
+**FreeDOS (incluido).** Cada versión de DosXT trae `dosxt-freedos.zip`:
+descomprímelo en la raíz de la SD. Es FreeDOS 1.3 (núcleo para 8086 y
+FreeCOM), libre (GPL), y arranca directo en `A:\>` con el teclado de EE. UU.,
+como el teclado en pantalla. Con él, el juego queda en B: (disquete) o C:
+(disco duro): `run = b:;juego`. Deja 477 KB libres, 509 KB con `video = cga`.
+Lo hace esta orden, desde el disco de arranque de la edición en disquetes de
+FreeDOS 1.3 (`144m/x86BOOT.img` de `FD13-FloppyEdition.zip`):
+
+```
+python3 tools/fat12.py freedosdisk x86BOOT.img !BOOT.img
+```
+
+**Tu MS-DOS.** El disco 1 de instalación de MS-DOS 6.22 arranca, pero lanza
+el instalador. Esto hace una copia que se queda en `A:\>` con el teclado
+español:
 
 ```
 python3 tools/fat12.py bootdisk Disk01.img !BOOT.img
 ```
 
-Ponlo en `/bios/dosxt/`. Trae
-`FORMAT`, `FDISK`, `SYS`, `EDIT`, `QBASIC`, `MEM`… El original no se modifica.
+Trae `FORMAT`, `FDISK`, `SYS`, `EDIT`, `QBASIC`, `MEM`… El original no se
+modifica. MS-DOS ocupa menos memoria que FreeDOS: úsalo si un juego dice que
+le falta.
 
 ## Un juego en disquete
 

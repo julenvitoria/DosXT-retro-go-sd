@@ -15,15 +15,30 @@ all its commands: `python3 tools/fat12.py`; for one command's help:
 
 ## The boot floppy (`!BOOT.img`)
 
-MS-DOS 6.22 install disk 1 boots, but it starts the installer. This makes a
-copy that stops at `A:\>` with the Spanish keyboard:
+It goes in `/bios/dosxt/`. There are two options:
+
+**FreeDOS (included).** Every DosXT release carries `dosxt-freedos.zip`: unzip
+it at the root of the SD card. It is FreeDOS 1.3 (8086 kernel and FreeCOM),
+free software (GPL), and it boots straight to `A:\>` with the US keyboard, like
+the on-screen keyboard. With it, the game is B: (floppy) or C: (hard disk):
+`run = b:;game`. It leaves 477 KB free, 509 KB with `video = cga`. This command
+makes it, from the boot disk of the FreeDOS 1.3 Floppy Edition
+(`144m/x86BOOT.img` in `FD13-FloppyEdition.zip`):
+
+```
+python3 tools/fat12.py freedosdisk x86BOOT.img !BOOT.img
+```
+
+**Your MS-DOS.** MS-DOS 6.22 install disk 1 boots, but it starts the installer.
+This makes a copy that stops at `A:\>` with the Spanish keyboard:
 
 ```
 python3 tools/fat12.py bootdisk Disk01.img !BOOT.img
 ```
 
-Put it in `/bios/dosxt/`. It carries `FORMAT`, `FDISK`, `SYS`, `EDIT`, `QBASIC`, `MEM`… The
-original is not modified.
+It carries `FORMAT`, `FDISK`, `SYS`, `EDIT`, `QBASIC`, `MEM`… The original is
+not modified. MS-DOS takes less memory than FreeDOS: use it if a game says it
+is short of memory.
 
 ## A game on a floppy
 

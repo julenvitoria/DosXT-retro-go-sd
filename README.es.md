@@ -7,7 +7,8 @@ XTulator, BIOS libre de Sergey Kiselev, gráficos CGA, EGA y VGA, ratón, AdLib 
 Sound Blaster. Aparece en el menú como **DosXT** y cada imagen de disco se
 elige como una ROM.
 
-- Arranca un **MS-DOS de verdad**, que pones tú (no se incluye ninguno).
+- Arranca **FreeDOS**, que viene con cada versión (`dosxt-freedos.zip`), o
+  **tu propio MS-DOS**.
 - Para juegos que piden un 286/386 (VGA exigente, memoria extendida) está el
   otro núcleo, [DosAT-retro-go-sd](https://github.com/julenvitoria/DosAT-retro-go-sd)
   (`dosat.bin`). Los dos conviven en la misma tarjeta.
@@ -18,7 +19,7 @@ elige como una ROM.
 
 ```
 /cores/dosxt.bin           <- el núcleo (out/dosxt.bin)
-/bios/dosxt/!BOOT.img      <- disquete de arranque con tu MS-DOS
+/bios/dosxt/!BOOT.img      <- disquete de arranque: FreeDOS (incluido) o tu MS-DOS
 /data/dos/dosxt/MONKEY.cfg <- configuración de cada juego (opcional), mismo nombre
 /roms/dos/MONKEY.img       <- cada juego, como imagen de disco
 ```
@@ -31,12 +32,17 @@ juego. No hay que instalar nada y los archivos no salen de tu navegador.
 Eliges desde dónde arranca tu DosXT y calcula la letra de unidad del juego.
 Descargas un `.zip` que se descomprime en la raíz de la SD, y un botón aparte
 baja la última versión de `dosxt.bin`, que solo hace falta poner una vez en
-`/cores/`. El disquete de arranque (paso 1) se sigue creando con `fat12.py`.
+`/cores/`. Con la opción FreeDOS, la descarga trae también el disquete de arranque.
 
 Desde la línea de comandos, todo se hace con `tools/fat12.py`, que solo
 necesita Python 3 (Windows, Linux o macOS).
 
-**1. El disquete de arranque**, una sola vez, desde el disco 1 de MS-DOS 6.22:
+**1. El disquete de arranque**, una sola vez. Lo más fácil es el de **FreeDOS**,
+que viene en cada versión: descomprime `dosxt-freedos.zip` en la raíz de la SD
+y queda en `/bios/dosxt/!BOOT.img`. Con él, el juego queda en B: (disquete) o
+C: (disco duro). FreeDOS deja 477 KB libres (509 KB con `video = cga`); si un
+juego dice que le falta memoria, usa tu MS-DOS, que ocupa menos. Para hacerlo
+desde el disco 1 de MS-DOS 6.22:
 
 ```
 python3 tools/fat12.py bootdisk Disk01.img !BOOT.img
