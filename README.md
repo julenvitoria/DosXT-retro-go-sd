@@ -30,9 +30,9 @@ disk image is picked like a ROM.
 game's `.img` and its `.cfg` from the game's folder or `.zip`. Nothing to
 install, and the files never leave your browser. You choose what your DosXT
 boots from and it works out the game's drive letter. You get a `.zip` to unzip
-at the root of the SD card, and a separate button downloads the latest
-`dosxt.bin`, which goes in `/cores/` once. With the FreeDOS option, the
-download brings the boot floppy too.
+at the root of the SD card, and a separate button downloads the latest core
+(`dosxt-freedos.zip`, also unzipped at the root, once). With the FreeDOS
+option, the game's download brings the boot disk too.
 
 From the command line, everything is done with `tools/fat12.py`, which only
 needs Python 3 (Windows, Linux or macOS).

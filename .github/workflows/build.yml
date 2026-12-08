@@ -68,6 +68,4 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            out/dosxt.bin
-            out/dosxt-freedos.zip
+          files: out/dosxt-freedos.zip   # one file: the whole SD layout, the core included

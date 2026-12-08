@@ -31,8 +31,9 @@ crea el `.img` del juego y su `.cfg` a partir de la carpeta o el `.zip` del
 juego. No hay que instalar nada y los archivos no salen de tu navegador.
 Eliges desde dónde arranca tu DosXT y calcula la letra de unidad del juego.
 Descargas un `.zip` que se descomprime en la raíz de la SD, y un botón aparte
-baja la última versión de `dosxt.bin`, que solo hace falta poner una vez en
-`/cores/`. Con la opción FreeDOS, la descarga trae también el disquete de arranque.
+baja la última versión del core (`dosxt-freedos.zip`, que también se
+descomprime en la raíz, una sola vez). Con la opción FreeDOS, la descarga del
+juego trae también el disco de arranque.
 
 Desde la línea de comandos, todo se hace con `tools/fat12.py`, que solo
 necesita Python 3 (Windows, Linux o macOS).
