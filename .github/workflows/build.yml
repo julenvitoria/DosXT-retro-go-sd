@@ -54,7 +54,8 @@ jobs:
           python3 ../../tools/fat12.py freedosdisk 144m/x86BOOT.img 'bios/dosxt/!BOOT.img'
           cp ../../tools/freedos/FREEDOS.TXT ../../tools/freedos/COPYING.txt bios/dosxt/
           mkdir -p cores && cp ../../out/dosxt.bin cores/dosxt.bin   # the core too: unzip at the SD root
-          zip -q -r ../../out/dosxt-freedos.zip bios cores
+          mkdir -p data/dos/dosxt roms/dos                           # (empty: where the .cfg and games go)
+          zip -q -r ../../out/dosxt-freedos.zip bios cores data roms
           unzip -l ../../out/dosxt-freedos.zip
 
       - name: Upload FreeDOS disk
