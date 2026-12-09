@@ -10,7 +10,7 @@
 For the image `/roms/dos/GAME.img`: `/data/dos/dosxt/GAME.cfg`.
 
 Outside `/roms`, so it does not show up in the game menu, and apart from the
-other core (`dosat.bin`, which reads `/cores/dosat/`), so each keeps its own
+other core (`dosat.bin`, which reads `/data/dos/dosat/`), so each keeps its own
 `.cfg` for the same game. The boot image goes in `/bios/dosxt/` (see `boot`).
 
 All of it is optional: with no `.cfg`, the image boots by itself if it is a boot

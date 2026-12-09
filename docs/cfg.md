@@ -10,7 +10,7 @@
 Para la imagen `/roms/dos/JUEGO.img`: `/data/dos/dosxt/JUEGO.cfg`.
 
 Fuera de `/roms`, así no sale en el menú de juegos, y aparte del otro núcleo
-(`dosat.bin`, que lee `/cores/dosat/`), para que cada uno tenga su `.cfg`
+(`dosat.bin`, que lee `/data/dos/dosat/`), para que cada uno tenga su `.cfg`
 para el mismo juego. La imagen de arranque va en `/bios/dosxt/` (ver `boot`).
 
 Todo es opcional: sin `.cfg`, la imagen arranca sola si es un disquete de
